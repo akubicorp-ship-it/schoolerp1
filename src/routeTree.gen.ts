@@ -12,6 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as MasterDataRouteImport } from './routes/master-data'
 import { Route as BillingRouteImport } from './routes/billing'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CashierIndexRouteImport } from './routes/cashier.index'
+import { Route as CashierHistoryRouteImport } from './routes/cashier.history'
+import { Route as AccountingReportsRouteImport } from './routes/accounting.reports'
+import { Route as AccountingLedgerRouteImport } from './routes/accounting.ledger'
+import { Route as AccountingJournalRouteImport } from './routes/accounting.journal'
+import { Route as AccountingCoaRouteImport } from './routes/accounting.coa'
 
 const MasterDataRoute = MasterDataRouteImport.update({
   id: '/master-data',
@@ -28,35 +34,117 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CashierIndexRoute = CashierIndexRouteImport.update({
+  id: '/cashier/',
+  path: '/cashier/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CashierHistoryRoute = CashierHistoryRouteImport.update({
+  id: '/cashier/history',
+  path: '/cashier/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountingReportsRoute = AccountingReportsRouteImport.update({
+  id: '/accounting/reports',
+  path: '/accounting/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountingLedgerRoute = AccountingLedgerRouteImport.update({
+  id: '/accounting/ledger',
+  path: '/accounting/ledger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountingJournalRoute = AccountingJournalRouteImport.update({
+  id: '/accounting/journal',
+  path: '/accounting/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountingCoaRoute = AccountingCoaRouteImport.update({
+  id: '/accounting/coa',
+  path: '/accounting/coa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/billing': typeof BillingRoute
   '/master-data': typeof MasterDataRoute
+  '/accounting/coa': typeof AccountingCoaRoute
+  '/accounting/journal': typeof AccountingJournalRoute
+  '/accounting/ledger': typeof AccountingLedgerRoute
+  '/accounting/reports': typeof AccountingReportsRoute
+  '/cashier/history': typeof CashierHistoryRoute
+  '/cashier/': typeof CashierIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/billing': typeof BillingRoute
   '/master-data': typeof MasterDataRoute
+  '/accounting/coa': typeof AccountingCoaRoute
+  '/accounting/journal': typeof AccountingJournalRoute
+  '/accounting/ledger': typeof AccountingLedgerRoute
+  '/accounting/reports': typeof AccountingReportsRoute
+  '/cashier/history': typeof CashierHistoryRoute
+  '/cashier': typeof CashierIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/billing': typeof BillingRoute
   '/master-data': typeof MasterDataRoute
+  '/accounting/coa': typeof AccountingCoaRoute
+  '/accounting/journal': typeof AccountingJournalRoute
+  '/accounting/ledger': typeof AccountingLedgerRoute
+  '/accounting/reports': typeof AccountingReportsRoute
+  '/cashier/history': typeof CashierHistoryRoute
+  '/cashier/': typeof CashierIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/billing' | '/master-data'
+  fullPaths:
+    | '/'
+    | '/billing'
+    | '/master-data'
+    | '/accounting/coa'
+    | '/accounting/journal'
+    | '/accounting/ledger'
+    | '/accounting/reports'
+    | '/cashier/history'
+    | '/cashier/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/billing' | '/master-data'
-  id: '__root__' | '/' | '/billing' | '/master-data'
+  to:
+    | '/'
+    | '/billing'
+    | '/master-data'
+    | '/accounting/coa'
+    | '/accounting/journal'
+    | '/accounting/ledger'
+    | '/accounting/reports'
+    | '/cashier/history'
+    | '/cashier'
+  id:
+    | '__root__'
+    | '/'
+    | '/billing'
+    | '/master-data'
+    | '/accounting/coa'
+    | '/accounting/journal'
+    | '/accounting/ledger'
+    | '/accounting/reports'
+    | '/cashier/history'
+    | '/cashier/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BillingRoute: typeof BillingRoute
   MasterDataRoute: typeof MasterDataRoute
+  AccountingCoaRoute: typeof AccountingCoaRoute
+  AccountingJournalRoute: typeof AccountingJournalRoute
+  AccountingLedgerRoute: typeof AccountingLedgerRoute
+  AccountingReportsRoute: typeof AccountingReportsRoute
+  CashierHistoryRoute: typeof CashierHistoryRoute
+  CashierIndexRoute: typeof CashierIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +170,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cashier/': {
+      id: '/cashier/'
+      path: '/cashier'
+      fullPath: '/cashier/'
+      preLoaderRoute: typeof CashierIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cashier/history': {
+      id: '/cashier/history'
+      path: '/cashier/history'
+      fullPath: '/cashier/history'
+      preLoaderRoute: typeof CashierHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounting/reports': {
+      id: '/accounting/reports'
+      path: '/accounting/reports'
+      fullPath: '/accounting/reports'
+      preLoaderRoute: typeof AccountingReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounting/ledger': {
+      id: '/accounting/ledger'
+      path: '/accounting/ledger'
+      fullPath: '/accounting/ledger'
+      preLoaderRoute: typeof AccountingLedgerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounting/journal': {
+      id: '/accounting/journal'
+      path: '/accounting/journal'
+      fullPath: '/accounting/journal'
+      preLoaderRoute: typeof AccountingJournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounting/coa': {
+      id: '/accounting/coa'
+      path: '/accounting/coa'
+      fullPath: '/accounting/coa'
+      preLoaderRoute: typeof AccountingCoaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +219,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BillingRoute: BillingRoute,
   MasterDataRoute: MasterDataRoute,
+  AccountingCoaRoute: AccountingCoaRoute,
+  AccountingJournalRoute: AccountingJournalRoute,
+  AccountingLedgerRoute: AccountingLedgerRoute,
+  AccountingReportsRoute: AccountingReportsRoute,
+  CashierHistoryRoute: CashierHistoryRoute,
+  CashierIndexRoute: CashierIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
