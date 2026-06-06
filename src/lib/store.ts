@@ -2,6 +2,30 @@ import { create } from "zustand";
 
 export type Role = "Administrator" | "Cashier" | "Accounting";
 
+export type DemoUser = {
+  username: string;
+  password: string;
+  name: string;
+  role: Role;
+  email: string;
+  initials: string;
+};
+
+export const DEMO_USERS: DemoUser[] = [
+  { username: "admin", password: "admin123", name: "Rina Wijaya", role: "Administrator", email: "[email protected]", initials: "RW" },
+  { username: "cashier", password: "cashier123", name: "Budi Santoso", role: "Cashier", email: "[email protected]", initials: "BS" },
+  { username: "accountant", password: "acc123", name: "Sari Lestari", role: "Accounting", email: "[email protected]", initials: "SL" },
+];
+
+export type ActivityLog = {
+  id: string;
+  at: string;
+  user: string;
+  role: Role;
+  action: string;
+  detail?: string;
+};
+
 export type AcademicYear = { id: string; name: string; active: boolean };
 export type ClassRoom = { id: string; name: string };
 export type Student = {
