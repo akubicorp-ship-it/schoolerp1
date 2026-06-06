@@ -444,5 +444,3 @@ function Dashboard() {
   );
 }
 
-// helper icon import resolution
-import { Receipt } from "lucide-react";
