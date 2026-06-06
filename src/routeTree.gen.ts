@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as MasterDataRouteImport } from './routes/master-data'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as BillingRouteImport } from './routes/billing'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CashierIndexRouteImport } from './routes/cashier.index'
@@ -22,6 +23,11 @@ import { Route as AccountingCoaRouteImport } from './routes/accounting.coa'
 const MasterDataRoute = MasterDataRouteImport.update({
   id: '/master-data',
   path: '/master-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BillingRoute = BillingRouteImport.update({
@@ -68,6 +74,7 @@ const AccountingCoaRoute = AccountingCoaRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/billing': typeof BillingRoute
+  '/login': typeof LoginRoute
   '/master-data': typeof MasterDataRoute
   '/accounting/coa': typeof AccountingCoaRoute
   '/accounting/journal': typeof AccountingJournalRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/billing': typeof BillingRoute
+  '/login': typeof LoginRoute
   '/master-data': typeof MasterDataRoute
   '/accounting/coa': typeof AccountingCoaRoute
   '/accounting/journal': typeof AccountingJournalRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/billing': typeof BillingRoute
+  '/login': typeof LoginRoute
   '/master-data': typeof MasterDataRoute
   '/accounting/coa': typeof AccountingCoaRoute
   '/accounting/journal': typeof AccountingJournalRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/billing'
+    | '/login'
     | '/master-data'
     | '/accounting/coa'
     | '/accounting/journal'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/billing'
+    | '/login'
     | '/master-data'
     | '/accounting/coa'
     | '/accounting/journal'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/billing'
+    | '/login'
     | '/master-data'
     | '/accounting/coa'
     | '/accounting/journal'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BillingRoute: typeof BillingRoute
+  LoginRoute: typeof LoginRoute
   MasterDataRoute: typeof MasterDataRoute
   AccountingCoaRoute: typeof AccountingCoaRoute
   AccountingJournalRoute: typeof AccountingJournalRoute
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/master-data'
       fullPath: '/master-data'
       preLoaderRoute: typeof MasterDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/billing': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BillingRoute: BillingRoute,
+  LoginRoute: LoginRoute,
   MasterDataRoute: MasterDataRoute,
   AccountingCoaRoute: AccountingCoaRoute,
   AccountingJournalRoute: AccountingJournalRoute,
