@@ -17,6 +17,7 @@ import {
   Wallet,
   Activity,
   CheckCircle2,
+  Receipt,
 } from "lucide-react";
 import {
   ResponsiveContainer,
