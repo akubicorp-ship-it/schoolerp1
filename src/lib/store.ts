@@ -197,6 +197,42 @@ export const useStore = create<State>((set, get) => ({
   role: "Administrator",
   setRole: (role) => set({ role }),
 
+  currentUser: null,
+  login: (username, password) => {
+    const u = DEMO_USERS.find((x) => x.username === username && x.password === password);
+    if (!u) return null;
+    set({ currentUser: u, role: u.role });
+    const log: ActivityLog = {
+      id: uid(),
+      at: new Date().toISOString(),
+      user: u.name,
+      role: u.role,
+      action: "Signed in",
+    };
+    set((s) => ({ activity: [log, ...s.activity] }));
+    return u;
+  },
+  logout: () => {
+    const u = get().currentUser;
+    if (u) {
+      const log: ActivityLog = { id: uid(), at: new Date().toISOString(), user: u.name, role: u.role, action: "Signed out" };
+      set((s) => ({ activity: [log, ...s.activity] }));
+    }
+    set({ currentUser: null });
+  },
+
+  activity: [
+    { id: uid(), at: new Date(Date.now() - 1000 * 60 * 45).toISOString(), user: "System", role: "Administrator", action: "Period opened", detail: "Sep 2025" },
+    { id: uid(), at: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(), user: "Sari Lestari", role: "Accounting", action: "Posted manual journal", detail: "JV-202509-001" },
+    { id: uid(), at: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(), user: "Budi Santoso", role: "Cashier", action: "Issued receipt", detail: "RC-00012845" },
+  ],
+  logActivity: (action, detail) => {
+    const u = get().currentUser;
+    if (!u) return;
+    const log: ActivityLog = { id: uid(), at: new Date().toISOString(), user: u.name, role: u.role, action, detail };
+    set((s) => ({ activity: [log, ...s.activity].slice(0, 100) }));
+  },
+
   years: [
     { id: "y1", name: "2024/2025", active: false },
     { id: "y2", name: "2025/2026", active: true },
