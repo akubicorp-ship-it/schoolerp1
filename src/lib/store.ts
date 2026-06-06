@@ -89,6 +89,13 @@ type State = {
   role: Role;
   setRole: (r: Role) => void;
 
+  currentUser: DemoUser | null;
+  login: (username: string, password: string) => DemoUser | null;
+  logout: () => void;
+
+  activity: ActivityLog[];
+  logActivity: (action: string, detail?: string) => void;
+
   years: AcademicYear[];
   classes: ClassRoom[];
   students: Student[];
